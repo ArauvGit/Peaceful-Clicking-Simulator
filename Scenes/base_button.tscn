@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://sb85cx346awt"]
+
+[ext_resource type="Script" uid="uid://bni3tci1itxq2" path="res://Scripts/base_button.gd" id="1_ylv1s"]
+
+[node name="Base Button" type="TextureButton" unique_id=1875664967]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ylv1s")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c435g4g88fyv8"]
+
+[ext_resource type="Script" uid="uid://bfbt7wtlethr1" path="res://Scripts/score.gd" id="1_0f7a8"]
+
+[node name="Score" type="RichTextLabel" unique_id=1482320329]
+offset_right = 118.0
+offset_bottom = 47.0
+text = "Score: "
+script = ExtResource("1_0f7a8")
