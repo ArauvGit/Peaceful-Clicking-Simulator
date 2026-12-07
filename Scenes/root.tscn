@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bodrixak34usw" path="res://Assets/Art/button prototype.png" id="2_dun2r"]
 [ext_resource type="PackedScene" uid="uid://reb3qbo7hj8y" path="res://Scenes/button_type_component.tscn" id="3_r3lo5"]
 [ext_resource type="Script" uid="uid://xua2not6u480" path="res://Scripts/button 1.gd" id="4_qtxxq"]
+[ext_resource type="Script" uid="uid://bktganceb27pt" path="res://Scripts/button 2.gd" id="5_dun2r"]
 [ext_resource type="PackedScene" uid="uid://c435g4g88fyv8" path="res://Scenes/score.tscn" id="6_8fnbn"]
 
 [node name="Root" type="Node2D" unique_id=1474316258]
@@ -32,9 +33,12 @@ texture_hover = ExtResource("2_dun2r")
 script = ExtResource("4_qtxxq")
 song = NodePath("../../../../../Songs/ost 1")
 
-[node name="ColorRect2" type="ColorRect" parent="layout/VBoxContainer/HBoxContainer" unique_id=519923030]
-custom_minimum_size = Vector2(90, 90)
+[node name="Base Button" parent="layout/VBoxContainer/HBoxContainer" unique_id=1338470693 instance=ExtResource("1_ckhy6")]
 layout_mode = 2
+texture_normal = ExtResource("2_dun2r")
+
+[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Base Button" unique_id=320677264 instance=ExtResource("3_r3lo5")]
+script = ExtResource("5_dun2r")
 
 [node name="ColorRect3" type="ColorRect" parent="layout/VBoxContainer/HBoxContainer" unique_id=1993701718]
 custom_minimum_size = Vector2(90, 90)
@@ -84,6 +88,7 @@ size_flags_horizontal = 4
 [node name="ost 1" type="AudioStreamPlayer" parent="Songs" unique_id=160903946]
 stream = ExtResource("1_i04dx")
 autoplay = true
+bus = &"Music"
 
 [node name="Score" parent="." unique_id=1482320329 instance=ExtResource("6_8fnbn")]
 offset_left = 31.0

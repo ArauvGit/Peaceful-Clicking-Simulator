@@ -13,7 +13,6 @@ func timer():
 func is_on_beat() -> bool:
 	var pos: float = song.get_playback_position()
 	var closest_beat: float = round(pos / sec_per_beat) * sec_per_beat
-	print("Off by: ", snapped(pos - closest_beat, 0.001), "s")
 	return abs(pos - closest_beat) <= beat_window 
 func logic(): 
 	if Input.is_action_just_pressed("button1"):
