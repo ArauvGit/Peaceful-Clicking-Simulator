@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://reb3qbo7hj8y"]
 
 [node name="Button Type Component" type="Node" unique_id=1667946005]
+
+[node name="spam click timer" type="Timer" parent="." unique_id=774212564]
+wait_time = 0.2

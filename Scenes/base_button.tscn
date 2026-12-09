@@ -5,4 +5,5 @@
 [node name="Base Button" type="TextureButton" unique_id=1875664967]
 offset_right = 40.0
 offset_bottom = 40.0
+pivot_offset = Vector2(20, 20)
 script = ExtResource("1_ylv1s")

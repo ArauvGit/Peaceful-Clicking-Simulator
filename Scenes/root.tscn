@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://bw6mq4y45n6l6"]
 
 [ext_resource type="PackedScene" uid="uid://sb85cx346awt" path="res://Scenes/base_button.tscn" id="1_ckhy6"]
-[ext_resource type="AudioStream" uid="uid://3mm61uu1daa5" path="res://Assets/Music/OST 1.mp3" id="1_i04dx"]
+[ext_resource type="Script" uid="uid://gojeyti0r3uk" path="res://Scripts/camera.gd" id="1_dun2r"]
 [ext_resource type="Texture2D" uid="uid://bodrixak34usw" path="res://Assets/Art/button prototype.png" id="2_dun2r"]
 [ext_resource type="PackedScene" uid="uid://reb3qbo7hj8y" path="res://Scenes/button_type_component.tscn" id="3_r3lo5"]
-[ext_resource type="Script" uid="uid://xua2not6u480" path="res://Scripts/button 1.gd" id="4_qtxxq"]
-[ext_resource type="Script" uid="uid://bktganceb27pt" path="res://Scripts/button 2.gd" id="5_dun2r"]
+[ext_resource type="Script" uid="uid://cjis1isdet7sf" path="res://Scripts/button 1.gd" id="5_dun2r"]
 [ext_resource type="PackedScene" uid="uid://c435g4g88fyv8" path="res://Scenes/score.tscn" id="6_8fnbn"]
+[ext_resource type="AudioStream" uid="uid://yd1egp1b3uf8" path="res://Assets/Music/button game peaceful ost (1).mp3" id="6_dun2r"]
 
 [node name="Root" type="Node2D" unique_id=1474316258]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1559283207 node_paths=PackedStringArray("button_container")]
+anchor_mode = 0
+script = ExtResource("1_dun2r")
+button_container = NodePath("../layout/VBoxContainer/HBoxContainer")
 
 [node name="layout" type="Node" parent="." unique_id=424222434]
 
@@ -29,11 +34,11 @@ texture_normal = ExtResource("2_dun2r")
 texture_pressed = ExtResource("2_dun2r")
 texture_hover = ExtResource("2_dun2r")
 
-[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button1" unique_id=1667946005 node_paths=PackedStringArray("song") instance=ExtResource("3_r3lo5")]
-script = ExtResource("4_qtxxq")
-song = NodePath("../../../../../Songs/ost 1")
+[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button1" unique_id=1667946005 instance=ExtResource("3_r3lo5")]
+script = ExtResource("5_dun2r")
 
 [node name="Base Button" parent="layout/VBoxContainer/HBoxContainer" unique_id=1338470693 instance=ExtResource("1_ckhy6")]
+visible = false
 layout_mode = 2
 texture_normal = ExtResource("2_dun2r")
 
@@ -86,7 +91,7 @@ size_flags_horizontal = 4
 [node name="Songs" type="Node2D" parent="." unique_id=28400675]
 
 [node name="ost 1" type="AudioStreamPlayer" parent="Songs" unique_id=160903946]
-stream = ExtResource("1_i04dx")
+stream = ExtResource("6_dun2r")
 autoplay = true
 bus = &"Music"
 
