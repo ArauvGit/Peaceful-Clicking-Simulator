@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b1l32frhhgw7t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsm4l"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqqik"]
+bg_color = Color(0.1494745, 0.14947453, 0.1494745, 0.59607846)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="time_left" type="ProgressBar" unique_id=1298700196]
+clip_contents = true
+offset_right = 90.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_gsm4l")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hqqik")
+fill_mode = 3
+show_percentage = false

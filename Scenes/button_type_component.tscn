@@ -4,3 +4,4 @@
 
 [node name="spam click timer" type="Timer" parent="." unique_id=774212564]
 wait_time = 0.2
+one_shot = true

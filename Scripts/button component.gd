@@ -44,11 +44,10 @@ func send_message():
 		
 
 func button_logic(): 
-	click_count += 1     
-	transition_states()
-	state_machine()
+	pass
 
 func button_squish(): 
+	button.shake_camera.emit()
 	get_tree().create_tween().tween_property(
 		button, 
 		"scale",
@@ -67,8 +66,7 @@ func button_signal():
 
 
 
-func transition_states(): 
-	var reqs = [5, 10, 25, 50]
+func transition_states(reqs: Array): 
 	match click_count: 
 		var x when x < reqs[0]: 
 			state = pressed_states.BASIC 
@@ -83,18 +81,16 @@ func transition_states():
 			  
 
 
-func state_machine(): 
+func state_machine(click_adds_container: Array): 
 	match state: 
-		pressed_states.BASIC: 
-			click_adder = 0
 		pressed_states.NICE: 
-			click_adder = 1 
+			click_adder += click_adds_container[0]
 		pressed_states.WOW: 
-			click_adder = 5
+			click_adder += click_adds_container[1]
 		pressed_states.OUTSTANDING: 
-			click_adder = 10 
+			click_adder += click_adds_container[2]
 		pressed_states.DIABOLICAL: 
-			click_adder = 25
+			click_adder += click_adds_container[3]
 		
 	
 func spam_click_timeout(): 

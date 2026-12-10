@@ -14,7 +14,7 @@ var random_variable = Vector2(
 func _ready() -> void:
 	for item in button_container.get_children():
 		if item is TextureButton: 
-			item.connect("pressed", screen_shake)
+			item.connect("shake_camera", screen_shake)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

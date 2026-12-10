@@ -1,5 +1,6 @@
 extends TextureButton
 signal update_score(score_amount: int)
+signal shake_camera
 
 
 # Called when the node enters the scene tree for the first time.
