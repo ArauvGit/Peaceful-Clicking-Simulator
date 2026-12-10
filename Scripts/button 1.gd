@@ -1,8 +1,14 @@
 extends button_component 
 signal just_pressed(happened: bool)
 @export var spam_time_bar: ProgressBar
+@export var spam_click_timer: Timer
 
-
+func _ready() -> void:
+	button.connect("pressed", button_signal)  
+	spam_click_timer.connect("timeout", spam_click_timeout)
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("button1"): 
+		button.pressed.emit()
 
 func logic(): 
 	var ratio = spam_click_timer.time_left / spam_click_timer.wait_time  

@@ -8,7 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://c435g4g88fyv8" path="res://Scenes/score.tscn" id="6_8fnbn"]
 [ext_resource type="AudioStream" uid="uid://yd1egp1b3uf8" path="res://Assets/Music/button game peaceful ost (1).mp3" id="6_dun2r"]
 [ext_resource type="PackedScene" uid="uid://b1l32frhhgw7t" path="res://Scenes/progress_bar.tscn" id="6_qtxxq"]
-[ext_resource type="Script" uid="uid://bmh3hllqogisx" path="res://Scenes/button 2.gd" id="6_r3lo5"]
+[ext_resource type="Script" uid="uid://bmh3hllqogisx" path="res://Scripts/button 2.gd" id="6_r3lo5"]
+[ext_resource type="Script" uid="uid://dv2qbs6tndu6u" path="res://Scripts/button 3.gd" id="8_8fnbn"]
+[ext_resource type="PackedScene" uid="uid://cyjmdh1bw3bka" path="res://Scenes/cooldown.tscn" id="8_a6f85"]
 
 [node name="Root" type="Node2D" unique_id=1474316258]
 
@@ -39,27 +41,44 @@ texture_hover = ExtResource("2_dun2r")
 [node name="spam_time" parent="layout/VBoxContainer/HBoxContainer/Button1" unique_id=1298700196 instance=ExtResource("6_qtxxq")]
 layout_mode = 0
 
-[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button1" unique_id=1667946005 node_paths=PackedStringArray("spam_time_bar") instance=ExtResource("3_r3lo5")]
+[node name="Spam Click Timer" parent="layout/VBoxContainer/HBoxContainer/Button1" unique_id=347078774 instance=ExtResource("8_a6f85")]
+wait_time = 0.2
+
+[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button1" unique_id=1667946005 node_paths=PackedStringArray("spam_time_bar", "spam_click_timer") instance=ExtResource("3_r3lo5")]
 script = ExtResource("5_dun2r")
 spam_time_bar = NodePath("../spam_time")
+spam_click_timer = NodePath("../Spam Click Timer")
 
-[node name="Base Button" parent="layout/VBoxContainer/HBoxContainer" unique_id=1338470693 instance=ExtResource("1_ckhy6")]
+[node name="Button2" parent="layout/VBoxContainer/HBoxContainer" unique_id=1338470693 instance=ExtResource("1_ckhy6")]
 modulate = Color(1, 0, 0, 1)
 clip_children = 2
 layout_mode = 2
 texture_normal = ExtResource("2_dun2r")
 
-[node name="time_left" parent="layout/VBoxContainer/HBoxContainer/Base Button" unique_id=1594912518 instance=ExtResource("6_qtxxq")]
-clip_contents = true
+[node name="time_left" parent="layout/VBoxContainer/HBoxContainer/Button2" unique_id=1594912518 instance=ExtResource("6_qtxxq")]
 layout_mode = 0
 
-[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Base Button" unique_id=320677264 node_paths=PackedStringArray("remaining_indicator") instance=ExtResource("3_r3lo5")]
+[node name="Cooldown" parent="layout/VBoxContainer/HBoxContainer/Button2" unique_id=1677285567 instance=ExtResource("8_a6f85")]
+wait_time = 3.0
+
+[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button2" unique_id=320677264 node_paths=PackedStringArray("remaining_indicator", "timer") instance=ExtResource("3_r3lo5")]
 script = ExtResource("6_r3lo5")
 remaining_indicator = NodePath("../time_left")
+timer = NodePath("../Cooldown")
 
-[node name="ColorRect3" type="ColorRect" parent="layout/VBoxContainer/HBoxContainer" unique_id=1993701718]
-custom_minimum_size = Vector2(90, 90)
+[node name="Button3" parent="layout/VBoxContainer/HBoxContainer" unique_id=1103105546 instance=ExtResource("1_ckhy6")]
+modulate = Color(0, 1, 0.0333333, 1)
+clip_children = 2
 layout_mode = 2
+texture_normal = ExtResource("2_dun2r")
+
+[node name="time_left" parent="layout/VBoxContainer/HBoxContainer/Button3" unique_id=1250670543 instance=ExtResource("6_qtxxq")]
+layout_mode = 0
+
+[node name="Cooldown" parent="layout/VBoxContainer/HBoxContainer/Button3" unique_id=1824171792 instance=ExtResource("8_a6f85")]
+
+[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button3" unique_id=946928915 instance=ExtResource("3_r3lo5")]
+script = ExtResource("8_8fnbn")
 
 [node name="ColorRect4" type="ColorRect" parent="layout/VBoxContainer/HBoxContainer" unique_id=1117877183]
 custom_minimum_size = Vector2(90, 90)
@@ -114,5 +133,7 @@ offset_right = 149.0
 offset_bottom = 347.0
 
 [connection signal="update_score" from="layout/VBoxContainer/HBoxContainer/Button1" to="Score" method="update_score"]
-[connection signal="just_pressed" from="layout/VBoxContainer/HBoxContainer/Button1/Button Type Component" to="layout/VBoxContainer/HBoxContainer/Base Button/Button Type Component" method="button1_just_pressed"]
-[connection signal="update_score" from="layout/VBoxContainer/HBoxContainer/Base Button" to="Score" method="update_score"]
+[connection signal="just_pressed" from="layout/VBoxContainer/HBoxContainer/Button1/Button Type Component" to="layout/VBoxContainer/HBoxContainer/Button2/Button Type Component" method="button1_just_pressed"]
+[connection signal="update_score" from="layout/VBoxContainer/HBoxContainer/Button2" to="Score" method="update_score"]
+[connection signal="timeout" from="layout/VBoxContainer/HBoxContainer/Button2/Cooldown" to="layout/VBoxContainer/HBoxContainer/Button2/Button Type Component" method="timeout"]
+[connection signal="update_score" from="layout/VBoxContainer/HBoxContainer/Button3" to="Score" method="update_score"]

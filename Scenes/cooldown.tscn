@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cyjmdh1bw3bka"]
+
+[node name="Cooldown" type="Timer" unique_id=347078774]
+one_shot = true

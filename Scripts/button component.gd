@@ -1,7 +1,6 @@
 extends Node
 class_name button_component
 @onready var button: TextureButton = get_parent() 
-@onready var spam_click_timer: Timer = get_child(0)
 var score_increased: bool = false 
 var can_change: bool = false 
 var click_count: int = 0
@@ -24,7 +23,6 @@ var state = pressed_states.BASIC:
 
 func _ready() -> void:
 	button.connect("pressed", button_signal) 
-	spam_click_timer.connect("timeout", spam_click_timeout)
 func _physics_process(delta: float) -> void: 
 	logic()  
 	
