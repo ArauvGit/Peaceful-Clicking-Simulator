@@ -44,8 +44,7 @@ func send_message():
 func button_logic(): 
 	pass
 
-func button_squish(): 
-	button.shake_camera.emit()
+func squish_tween():
 	get_tree().create_tween().tween_property(
 		button, 
 		"scale",
@@ -59,8 +58,12 @@ func button_squish():
 		0.1
 	)
 
-func button_signal(): 
+func button_squish(): 
 	pass
+
+func button_signal(): 
+	button_logic()
+	button_squish()
 
 
 

@@ -77,8 +77,10 @@ layout_mode = 0
 
 [node name="Cooldown" parent="layout/VBoxContainer/HBoxContainer/Button3" unique_id=1824171792 instance=ExtResource("8_a6f85")]
 
-[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button3" unique_id=946928915 instance=ExtResource("3_r3lo5")]
+[node name="Button Type Component" parent="layout/VBoxContainer/HBoxContainer/Button3" unique_id=946928915 node_paths=PackedStringArray("time_progress_bar", "cooldown") instance=ExtResource("3_r3lo5")]
 script = ExtResource("8_8fnbn")
+time_progress_bar = NodePath("../time_left")
+cooldown = NodePath("../Cooldown")
 
 [node name="ColorRect4" type="ColorRect" parent="layout/VBoxContainer/HBoxContainer" unique_id=1117877183]
 custom_minimum_size = Vector2(90, 90)
@@ -137,3 +139,4 @@ offset_bottom = 347.0
 [connection signal="update_score" from="layout/VBoxContainer/HBoxContainer/Button2" to="Score" method="update_score"]
 [connection signal="timeout" from="layout/VBoxContainer/HBoxContainer/Button2/Cooldown" to="layout/VBoxContainer/HBoxContainer/Button2/Button Type Component" method="timeout"]
 [connection signal="update_score" from="layout/VBoxContainer/HBoxContainer/Button3" to="Score" method="update_score"]
+[connection signal="timeout" from="layout/VBoxContainer/HBoxContainer/Button3/Cooldown" to="layout/VBoxContainer/HBoxContainer/Button3/Button Type Component" method="cooldown_timeout"]

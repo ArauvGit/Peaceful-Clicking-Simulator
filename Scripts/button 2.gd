@@ -4,8 +4,7 @@ extends button_component
 var click_multiplier = 1
 
 func _ready() -> void:
-	button.connect("pressed", button_signal) 
-	add_child(timer)
+	super._ready()
 	timer.start(timer.wait_time)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -13,6 +12,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		button.pressed.emit()
 
 func logic():
+	print("hello")
 	var ratio = timer.time_left / timer.wait_time
 	var decimal_to_percent_multiplier = 100
 	remaining_indicator.value = ratio * decimal_to_percent_multiplier
@@ -23,12 +23,13 @@ func button_logic():
 	click_count += 1  
 	transition_states([1, 3, 5, 7])
 	state_machine([5, 10, 15, 30, 40])
-
+func button_squish():
+	button.shake_camera.emit(-3, 3)
+	squish_tween()
 
 func button_signal(): 
 	if timer.time_left == 0:
-		button_logic()
-		button_squish()
+		super.button_signal()
 		button.update_score.emit(3 + click_adder * click_multiplier)
 func timeout(): 
 	await get_tree().create_timer(1).timeout
