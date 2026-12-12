@@ -1,6 +1,11 @@
 extends Node
 class_name button_component
+@export var timer: Timer
+@export var remaining_indicator: ProgressBar
+
+@export var sfx: AudioStreamPlayer
 @onready var button: TextureButton = get_parent()
+var text_indicator = load("res://Scenes/text_indicator.tscn")
 var score_increased: bool = false
 var can_change: bool = false
 var click_count: int = 0
@@ -27,7 +32,9 @@ func _physics_process(delta: float) -> void:
 	logic()
 	
 func logic():
-	pass
+	var ratio = timer.time_left / timer.wait_time
+	var decimal_to_percent_multiplier = 100
+	remaining_indicator.value = ratio * decimal_to_percent_multiplier
 
 func send_message():
 	match state:
@@ -62,6 +69,8 @@ func button_squish():
 	pass
 
 func button_signal():
+	sfx.pitch_scale = randf_range(0.3, 0.6)
+	sfx.play(0)
 	button_logic()
 	button_squish()
 

@@ -13,11 +13,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		button.pressed.emit()
 
 func logic():
-	var ratio = cooldown.time_left / cooldown.wait_time
-	var percent_multiplier = 100
-	
+	super.logic()
 	print(pressed)
-	time_progress_bar.value = ratio * percent_multiplier
 
 func button_squish():
 	button.shake_camera.emit(-5, 5)

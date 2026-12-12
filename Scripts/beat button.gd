@@ -2,7 +2,7 @@ extends button_component
 @export var song: AudioStreamPlayer
 var time_between_beats = Timer.new() 
 var beat_window = 0.1
-var sec_per_beat = 60.0 / 130.0
+var sec_per_beat = 60.0 / 150.0
 var miss_counter: int = 0
 
 func _ready() -> void:

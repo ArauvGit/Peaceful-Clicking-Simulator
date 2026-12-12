@@ -23,16 +23,9 @@ func button_logic():
 	state_machine([20, 50, 100, 150])
 
 func button_signal():
-	button_logic()
-	button_squish()
 	if not above_requirement: 
+		super.button_signal()
 		button.update_score.emit(10 + click_adder)
-
-func logic():
-	var ratio = cooldown.time_left / cooldown.wait_time
-	var decimal_to_percent_multiplier = 100
-	display_bar.value = ratio * decimal_to_percent_multiplier
-
 
 func cooldown_timeout() -> void:
 	await get_tree().create_timer(5).timeout

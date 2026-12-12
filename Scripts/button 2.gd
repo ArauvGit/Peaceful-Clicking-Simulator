@@ -1,6 +1,4 @@
 extends button_component
-@export var remaining_indicator: ProgressBar
-@export var timer: Timer
 var click_multiplier = 1
 
 func _ready() -> void:
@@ -10,11 +8,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("button2"):
 		button.pressed.emit()
-
-func logic():
-	var ratio = timer.time_left / timer.wait_time
-	var decimal_to_percent_multiplier = 100
-	remaining_indicator.value = ratio * decimal_to_percent_multiplier
 
 
 func button_logic():
