@@ -104,15 +104,19 @@ func state_machine(click_adds_container: Array):
 		PressedStates.NICE:
 			if score_can_increase:
 				click_adder += click_adds_container[0]
+				score_can_increase = false
 		PressedStates.WOW:
 			if score_can_increase:
 				click_adder += click_adds_container[1]
+				score_can_increase = false
 		PressedStates.OUTSTANDING:
 			if score_can_increase:
 				click_adder += click_adds_container[2]
+				score_can_increase = false
 		PressedStates.DIABOLICAL:
 			if score_can_increase:
 				click_adder += click_adds_container[3]
+				score_can_increase = false
 		
 	
 func spam_click_timeout():

@@ -20,11 +20,11 @@ func button_logic():
 	print(click_adder)
 	click_count += 1
 	transition_states([30, 75, 125, 175]) # requirements to progress
-	state_machine([1, 2, 3, 4])
+	state_machine([1, 3, 5, 7])
 
 
 func button_signal():
-	spam_click_timer.start(0.3)
+	spam_click_timer.start(0.6)
 	just_pressed.emit(true)
 	super.button_signal()
 	button.update_score.emit(1 + click_adder)

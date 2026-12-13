@@ -230,9 +230,9 @@ theme_override_font_sizes/normal_font_size = 20
 text_body = ExtResource("13_lwnbm")
 
 [node name="Time Text" type="RichTextLabel" parent="." unique_id=1173174767]
-offset_left = -8.0
+offset_left = -1.0
 offset_top = 50.0
-offset_right = 633.0
+offset_right = 640.0
 offset_bottom = 90.0
 scale = Vector2(2, 2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -256,9 +256,9 @@ score_display = NodePath("../../Score")
 button_container = NodePath("../../layout/VBoxContainer/Button Container")
 
 [node name="requirement" type="Label" parent="." unique_id=458215730]
-offset_top = 292.0
+offset_top = 275.0
 offset_right = 640.0
-offset_bottom = 353.0
+offset_bottom = 336.0
 theme_override_colors/font_color = Color(0.9215985, 0.7198811, 0.050632305, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3

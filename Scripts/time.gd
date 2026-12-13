@@ -59,11 +59,13 @@ func start_timer(start_time):
 
 
 func _on_timeout() -> void:
-	await get_tree().create_timer(1).timeout # replace with sum cool transition later
-	start_timer(stage_values.values()[stage_counter][1])
+	#await get_tree().create_timer(1).timeout - replace with sum cool transition later
+	met_requirements(score_display.score)
 
 func met_requirements(value: int):
 	if value < stage_values.values()[stage_counter][0]:
 		print("lost heart")
+		get_tree().reload_current_scene()
 	else:
-		print('yay')
+		start_timer(stage_values.values()[stage_counter][1])
+		manage_stages()
