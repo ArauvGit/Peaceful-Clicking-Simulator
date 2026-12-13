@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c64q5q43jf1kc"]
+
+[ext_resource type="AudioStream" uid="uid://b2780cje4n66r" path="res://Assets/Music/main menu.mp3" id="1_prhj0"]
+[ext_resource type="FontFile" uid="uid://c6i1at4md40se" path="res://Assets/edit_undo/editundo.ttf" id="2_hlgxo"]
+[ext_resource type="Script" uid="uid://ctoda1arkd0ev" path="res://Scripts/main menu button.gd" id="3_t8go7"]
+[ext_resource type="PackedScene" uid="uid://bw6mq4y45n6l6" path="res://Scenes/root.tscn" id="4_tgvu4"]
+
+[sub_resource type="Theme" id="Theme_sdnvj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hlgxo"]
+bg_color = Color(0.6, 0, 0, 1)
+
+[node name="main menu" type="Control" unique_id=544193869]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="." unique_id=1003820285]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1532231550]
+stream = ExtResource("1_prhj0")
+autoplay = true
+
+[node name="Label" type="Label" parent="." unique_id=1475241454]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 640.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hlgxo")
+theme_override_font_sizes/font_size = 60
+text = " Peaceful 
+Clicking Simulator"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=646094003]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 196.0
+offset_right = 401.0
+offset_bottom = 254.0
+theme = SubResource("Theme_sdnvj")
+theme_override_fonts/font = ExtResource("2_hlgxo")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_hlgxo")
+text = "Start"
+script = ExtResource("3_t8go7")
+root = ExtResource("4_tgvu4")
