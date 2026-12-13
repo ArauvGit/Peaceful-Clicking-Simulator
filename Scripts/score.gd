@@ -30,7 +30,7 @@ func update_score(score_amount: int) -> void:
 			"normal_font_size",
 			clamp(
 				score_amount / 3,
-				randi_range(8, 16),
+				randi_range(12, 16),
 				randi_range(25, 40)
 				)
 			)

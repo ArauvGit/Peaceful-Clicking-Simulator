@@ -1,17 +1,18 @@
 extends Node
-class_name button_component
+class_name ButtonComponent
 @export var timer: Timer
 @export var remaining_indicator: ProgressBar
-
+@export var text_body: PackedScene
 @export var sfx: AudioStreamPlayer
 @onready var button: TextureButton = get_parent()
-var text_indicator = load("res://Scenes/text_indicator.tscn")
+var text_indicator: RichTextLabel
 var score_increased: bool = false
 var can_change: bool = false
 var click_count: int = 0
 var click_adder: int = 0
+var score_can_increase = false
 
-enum pressed_states {
+enum PressedStates {
 	BASIC,
 	NICE,
 	WOW,
@@ -19,10 +20,11 @@ enum pressed_states {
 	DIABOLICAL,
 }
 
-var state = pressed_states.BASIC:
+var state = PressedStates.BASIC:
 	set(value):
 		if state != value:
 			state = value
+			score_can_increase = true
 			send_message()
 
 
@@ -37,15 +39,23 @@ func logic():
 	remaining_indicator.value = ratio * decimal_to_percent_multiplier
 
 func send_message():
+	var container = CanvasLayer.new()
+	var text_body_node = text_body.instantiate()
+	get_tree().root.add_child(container)
+	container.add_child(text_body_node)
+	text_body_node.position = Vector2(0, 0)
+	text_indicator = text_body_node.get_child(0)
+	text_indicator.bbcode_enabled = true
+	text_indicator.add_theme_font_size_override("normal_font_size", 50)
 	match state:
-		pressed_states.NICE:
-			print("NICE")
-		pressed_states.WOW:
-			print("WOW!")
-		pressed_states.OUTSTANDING:
-			print("OUTSTANDING!!!")
-		pressed_states.DIABOLICAL:
-			print("DIABOLICAL!!!!!")
+		PressedStates.NICE:
+			text_indicator.text = "[color=yellow]NICE[/color]"
+		PressedStates.WOW:
+			text_indicator.text = "[color=yellow]WOW![/color]"
+		PressedStates.OUTSTANDING:
+			text_indicator.text = "[color=yellow]OUTSTANDING!!![/color]"
+		PressedStates.DIABOLICAL:
+			text_indicator.text = "[color=yellow]DIABOLICAL!!!!![/color]"
 		
 
 func button_logic():
@@ -78,27 +88,31 @@ func button_signal():
 func transition_states(reqs: Array):
 	match click_count:
 		var x when x < reqs[0]:
-			state = pressed_states.BASIC
+			state = PressedStates.BASIC
 		var x when x >= reqs[0] and x < reqs[1]:
-			state = pressed_states.NICE
+			state = PressedStates.NICE
 		var x when x >= reqs[1] and x < reqs[2]:
-			state = pressed_states.WOW
+			state = PressedStates.WOW
 		var x when x >= reqs[2] and x < reqs[3]:
-			state = pressed_states.OUTSTANDING
+			state = PressedStates.OUTSTANDING
 		var x when x >= reqs[3]:
-			state = pressed_states.DIABOLICAL
+			state = PressedStates.DIABOLICAL
 			  
 
 func state_machine(click_adds_container: Array):
 	match state:
-		pressed_states.NICE:
-			click_adder += click_adds_container[0]
-		pressed_states.WOW:
-			click_adder += click_adds_container[1]
-		pressed_states.OUTSTANDING:
-			click_adder += click_adds_container[2]
-		pressed_states.DIABOLICAL:
-			click_adder += click_adds_container[3]
+		PressedStates.NICE:
+			if score_can_increase:
+				click_adder += click_adds_container[0]
+		PressedStates.WOW:
+			if score_can_increase:
+				click_adder += click_adds_container[1]
+		PressedStates.OUTSTANDING:
+			if score_can_increase:
+				click_adder += click_adds_container[2]
+		PressedStates.DIABOLICAL:
+			if score_can_increase:
+				click_adder += click_adds_container[3]
 		
 	
 func spam_click_timeout():

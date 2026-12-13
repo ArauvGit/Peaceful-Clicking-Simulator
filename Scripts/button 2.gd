@@ -1,4 +1,4 @@
-extends button_component
+extends ButtonComponent
 var click_multiplier = 1
 
 func _ready() -> void:

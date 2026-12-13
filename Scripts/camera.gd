@@ -49,3 +49,8 @@ func screen_shake(value1: float, value2: float):
 	value1 = val1
 	value2 = val2
 		
+
+
+
+func update_score(score_amount: int) -> void:
+	pass # Replace with function body.

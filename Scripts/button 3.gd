@@ -1,4 +1,4 @@
-extends button_component
+extends ButtonComponent
 @export var time_progress_bar: ProgressBar
 @export var cooldown: Timer
 var pressed: bool = false
@@ -14,7 +14,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func logic():
 	super.logic()
-	print(pressed)
+
 
 func button_squish():
 	button.shake_camera.emit(-5, 5)

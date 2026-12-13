@@ -1,8 +1,9 @@
-extends button_component
+extends ButtonComponent
 signal just_pressed(happened: bool)
 
 @export var spam_time_bar: ProgressBar
 @export var spam_click_timer: Timer
+
 
 func _ready() -> void:
 	super._ready()
@@ -12,13 +13,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		button.pressed.emit()
 
 func button_squish():
-	button.shake_camera.emit(-2, 2)
+	button.shake_camera.emit(-3, 3)
 	squish_tween()
 
 func button_logic():
+	print(click_adder)
 	click_count += 1
-	transition_states([5, 10, 25, 50]) # requirements to progress
-	state_machine([1, 2, 5, 7])
+	transition_states([30, 75, 125, 175]) # requirements to progress
+	state_machine([1, 2, 3, 4])
 
 
 func button_signal():
@@ -31,4 +33,4 @@ func spam_click_timeout():
 	just_pressed.emit(false)
 	click_count = 0
 	click_adder = 0
-	state = pressed_states.BASIC
+	state = PressedStates.BASIC

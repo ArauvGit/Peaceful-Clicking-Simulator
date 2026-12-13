@@ -1,4 +1,4 @@
-extends button_component
+extends ButtonComponent
 
 @export var cooldown: Timer
 @export var display_bar: ProgressBar
@@ -16,14 +16,14 @@ func button_squish():
 func button_logic():
 	click_count += 1
 	if click_count == click_requirement:
-		met_requirement = true 
-	elif click_count > click_requirement: 
+		met_requirement = true
+	elif click_count > click_requirement:
 		above_requirement = true
 	transition_states([1, 3, 5, 10]) # requirements to progress
 	state_machine([20, 50, 100, 150])
 
 func button_signal():
-	if not above_requirement: 
+	if not above_requirement:
 		super.button_signal()
 		button.update_score.emit(10 + click_adder)
 
@@ -33,8 +33,8 @@ func cooldown_timeout() -> void:
 		if not met_requirement:
 			button.update_score.emit(-250)
 		else:
-			met_requirement = false 
-	else: 
+			met_requirement = false
+	else:
 			button.update_score.emit(-500)
 			above_requirement = false
 	match click_requirement:
